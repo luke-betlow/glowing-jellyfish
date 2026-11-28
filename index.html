@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Glowing Jellyfish</title>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ---------- basic page setup ---------- */
+    body {
+      margin: 0;
+      font-family: "Atkinson Hyperlegible", Arial, sans-serif;
+      font-size: 18px;
+      line-height: 1.6;
+      color: #10262f;
+      background-color: #ffffff;
+    }
+
+    /* keeps the text from stretching too wide on big screens */
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    h1, h2, h3 {
+      line-height: 1.15;
+    }
+
+    h2 {
+      font-size: 34px;
+      margin-top: 70px;
+    }
+
+    a {
+      color: #0d6b62;
+    }
+
+    .cite {
+      color: #5a6f77;
+      font-size: 15px;
+    }
+
+    /* ---------- top section ---------- */
+    header {
+      background-color: #0c3541;
+      color: #eaf4f2;
+      padding: 40px 0 30px;
+    }
+
+    header h1 {
+      font-size: 44px;
+      margin: 0 0 15px;
+    }
+
+    #jelly {
+      display: block;
+      width: 100%;
+      max-width: 420px;
+      margin: 20px auto;
+    }
+
+    /* the dots on the rim of the jellyfish */
+    .dot {
+      fill: #cfd8f0;
+      opacity: 0.5;
+    }
+
+    /* when the UV light is on, the dots turn green and glow */
+    .uv-on .dot {
+      fill: #45ec82;
+      opacity: 1;
+      filter: drop-shadow(0 0 6px #45ec82);
+    }
+
+    .uv-on {
+      background-color: #071f27;
+    }
+
+    nav {
+      margin-top: 25px;
+    }
+
+    nav a {
+      color: #d6ebe6;
+      margin-right: 18px;
+      line-height: 2.2;
+      white-space: nowrap;
+    }
+
+    /* ---------- buttons ---------- */
+    button {
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: bold;
+      padding: 10px 18px;
+      margin: 4px 4px 4px 0;
+      border: 2px solid #0c3541;
+      border-radius: 8px;
+      background-color: #ffffff;
+      color: #0c3541;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #e6f3ef;
+    }
+
+    header button {
+      border-color: #eaf4f2;
+      background-color: transparent;
+      color: #eaf4f2;
+    }
+
+    header button:hover {
+      background-color: #134c5c;
+    }
+
+    /* ---------- dark "activity" boxes ---------- */
+    .activity {
+      background-color: #0b2f3a;
+      color: #dcebe8;
+      border-radius: 14px;
+      padding: 25px;
+      margin: 30px 0;
+    }
+
+    .activity button {
+      background-color: transparent;
+      color: #dcebe8;
+      border-color: #8fb0b0;
+    }
+
+    .activity button:hover {
+      background-color: #134c5c;
+    }
+
+    .activity .cite {
+      color: #9fbcbc;
+    }
+
+    /* the box that flashes in the sink activity */
+    #sinkBox {
+      height: 90px;
+      border-radius: 10px;
+      background-color: #173f4b;
+      margin-bottom: 15px;
+    }
+
+    /* the tube in the light lab */
+    #tube {
+      width: 220px;
+      height: 60px;
+      border-radius: 30px;
+      border: 2px solid #cdd8f0;
+      background-color: #173f4b;
+      margin: 15px 0;
+    }
+
+    /* the color swatch in the color lab */
+    #swatch {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background-color: #45ec82;
+      box-shadow: 0 0 30px #45ec82;
+      margin: 15px 0;
+    }
+
+    .result {
+      min-height: 80px;
+    }
+
+    /* the GFP sequence */
+    .sequence {
+      font-size: 24px;
+      letter-spacing: 6px;
+      font-weight: bold;
+    }
+
+    .sequence span {
+      color: #45ec82;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 15px;
+      font-size: 16px;
+    }
+
+    th, td {
+      border-bottom: 1px solid #3d6a78;
+      padding: 8px;
+      text-align: left;
+    }
+
+    /* ---------- timeline ---------- */
+    .timeline li {
+      margin-bottom: 12px;
+    }
+
+    /* ---------- reveal boxes (details/summary) ---------- */
+    details {
+      border: 2px solid #0c3541;
+      border-radius: 10px;
+      padding: 12px 18px;
+      margin: 20px 0;
+    }
+
+    summary {
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .activity details {
+      border-color: #8fb0b0;
+    }
+
+    /* ---------- neuron + brainbow ---------- */
+    #neuron {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background-color: #1d4a57;
+      border: 2px solid #cdd8f0;
+      margin: 15px 0;
+      transition: background-color 0.2s;
+    }
+
+    #neuron.firing {
+      background-color: #45ec82;
+      box-shadow: 0 0 30px #45ec82;
+    }
+
+    .brain-cell {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin: 6px;
+      background-color: #45ec82;
+    }
+
+    /* ---------- quiz ---------- */
+    .question {
+      border-top: 1px solid #d5e0df;
+      padding: 15px 0;
+    }
+
+    .question button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      font-weight: normal;
+      border-color: #d5e0df;
+    }
+
+    .question button.right {
+      background-color: #dff5e7;
+      border-color: #1f9d5c;
+    }
+
+    .question button.wrong {
+      background-color: #fbe6e1;
+      border-color: #c4553f;
+    }
+
+    .explain {
+      display: none;
+      color: #4c626b;
+    }
+
+    /* ---------- sources + footer ---------- */
+    .sources li {
+      font-size: 15px;
+      margin-bottom: 10px;
+      overflow-wrap: anywhere;
+    }
+
+    footer {
+      background-color: #082630;
+      color: #b8d0cd;
+      padding: 30px 0;
+      margin-top: 60px;
+      font-size: 15px;
+    }
+
+    footer a {
+      color: #9fe8c0;
+    }
+
+    /* smaller headings on phones */
+    @media (max-width: 600px) {
+      header h1 { font-size: 34px; }
+      h2 { font-size: 28px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ========== TOP OF THE PAGE ========== -->
+  <header id="top">
+    <div class="container">
+      <h1>How a jellyfish ended up in thousands of biology labs</h1>
+      <p>Under normal light, the crystal jelly (<i>Aequorea victoria</i>) is almost see-through. Turn on the UV light and watch the edge of its bell.</p>
+
+      <!-- a simple jellyfish drawing: one shape for the bell, lines for tentacles, circles for the glowing rim -->
+      <svg id="jelly" viewBox="0 0 400 300" aria-label="Drawing of a crystal jelly">
+        <path d="M70 130 C70 50 140 20 200 20 C260 20 330 50 330 130 Z" fill="#cfd8f0" fill-opacity="0.2" stroke="#e4ecfc" stroke-width="2"/>
+        <g stroke="#dbe5fa" stroke-opacity="0.35" fill="none">
+          <path d="M90 132 C80 180 100 230 90 295"/>
+          <path d="M125 132 C135 190 115 240 125 295"/>
+          <path d="M160 132 C150 190 170 240 158 295"/>
+          <path d="M200 132 C210 190 190 240 200 295"/>
+          <path d="M240 132 C230 190 250 240 242 295"/>
+          <path d="M275 132 C285 190 265 240 275 295"/>
+          <path d="M310 132 C300 180 320 230 310 295"/>
+        </g>
+        <circle class="dot" cx="75" cy="130" r="5"/>
+        <circle class="dot" cx="100" cy="130" r="5"/>
+        <circle class="dot" cx="125" cy="130" r="5"/>
+        <circle class="dot" cx="150" cy="130" r="5"/>
+        <circle class="dot" cx="175" cy="130" r="5"/>
+        <circle class="dot" cx="200" cy="130" r="5"/>
+        <circle class="dot" cx="225" cy="130" r="5"/>
+        <circle class="dot" cx="250" cy="130" r="5"/>
+        <circle class="dot" cx="275" cy="130" r="5"/>
+        <circle class="dot" cx="300" cy="130" r="5"/>
+        <circle class="dot" cx="325" cy="130" r="5"/>
+      </svg>
+
+      <button id="uvButton" onclick="toggleUV()">Turn on the UV light</button>
+
+      <nav>
+        <a href="#sink">The jellyfish and the sink</a>
+        <a href="#light">Light in, green out</a>
+        <a href="#colors">Change the color</a>
+        <a href="#nobel">Who gets the prize?</a>
+        <a href="#uses">What it's used for</a>
+        <a href="#quiz">Check yourself</a>
+      </nav>
+    </div>
+  </header>
+
+
+  <main class="container">
+
+    <!-- ========== INTRO ========== -->
+    <p style="font-size: 21px; margin-top: 40px;">If you've ever seen a picture of cells glowing green, you've almost certainly seen GFP, short for green fluorescent protein.</p>
+    <p>It comes from this jellyfish. Since the 1990s, scientists have been attaching it to other proteins so they can watch those proteins move around inside living things. This site covers where GFP came from, how it glows, how scientists changed its color, and why three people won the 2008 Nobel Prize in Chemistry for it while a fourth was driving a shuttle van in Alabama. There are a few things to click on along the way.</p>
+
+
+    <!-- ========== SECTION 1: THE SINK ========== -->
+    <h2 id="sink">It started with 10,000 jellyfish and a sink</h2>
+    <p>In the summer of 1961, a Japanese chemist named Osamu Shimomura and his boss, Frank Johnson, went to Friday Harbor in Washington State to figure out why crystal jellies glow. That first summer they caught about 10,000 of them. They cut off the glowing rim of each bell and squeezed the rims into an extract <span class="cite">(Nobel Prize Outreach, 2008a)</span>. Over the next couple of decades, Shimomura's family, his kids included, netted more than 850,000 jellyfish <span class="cite">(Marine Biological Laboratory, n.d.)</span>.</p>
+    <p>When Shimomura dumped some of the extract into a sink, it flashed. The sink also had seawater in it, and seawater carries calcium. So the glowing protein switched on when it touched calcium. He named it aequorin.</p>
+    <p>The flash was blue, though, and living crystal jellies glow green. In 1962 Shimomura described a second protein in the extract that glowed green under UV light. The paper was mostly about aequorin. The green protein was more of a side note. That side note was GFP <span class="cite">(Nobel Prize Outreach, 2008a)</span>.</p>
+    <p>Later he worked out how the two fit together. Aequorin makes blue light, and GFP, packed right next to it, takes that energy and gives it off as green.</p>
+
+    <div class="activity">
+      <h3>Try it: pour seawater on the extract</h3>
+      <div id="sinkBox"></div>
+      <button onclick="sinkFlash('aequorin')">Aequorin only</button>
+      <button onclick="sinkFlash('both')">Aequorin + GFP</button>
+      <p id="sinkText" class="result">Pick one to pour the seawater in.</p>
+    </div>
+
+
+    <!-- ========== SECTION 2: LIGHT IN, GREEN OUT ========== -->
+    <h2 id="light">Light goes in, green comes out</h2>
+    <p>GFP isn't a glow stick. It can't make light out of nothing. Light has to hit it first. Deep inside the protein, three of its amino acids link up into a small light-catching center called the chromophore. The chromophore absorbs the light, which bumps its electrons up to a higher energy level. A little of the energy gets lost as heat, and the rest comes back out as green light.</p>
+    <p>Because some energy is always lost, the light that comes out has lower energy (a longer wavelength) than the light that went in. That's why UV or blue light can make GFP glow green, but red light can't.</p>
+
+    <div class="activity">
+      <h3>Try it: shine a lamp on a tube of GFP</h3>
+      <button onclick="shineLamp('uv')">UV (395 nm)</button>
+      <button onclick="shineLamp('blue')">Blue (475 nm)</button>
+      <button onclick="shineLamp('green')">Green (530 nm)</button>
+      <button onclick="shineLamp('red')">Red (650 nm)</button>
+      <div id="tube"></div>
+      <p id="lampText" class="result">Pick a lamp.</p>
+
+      <p>In 1995, Roger Tsien's lab made a version called S65T by changing just one amino acid, number 65, from serine to threonine <span class="cite">(Heim et al., 1995)</span>. It still glows green, but it reacts to light differently:</p>
+      <table>
+        <tr><th>Lamp</th><th>Original jellyfish GFP</th><th>S65T</th></tr>
+        <tr><td>UV (395 nm)</td><td>Bright</td><td>Barely glows</td></tr>
+        <tr><td>Blue laser (488 nm)</td><td>Dim</td><td>Very bright, about 6 times brighter than the original <span class="cite">(Patterson et al., 1997)</span></td></tr>
+        <tr><td>Red (650 nm)</td><td>Nothing</td><td>Nothing</td></tr>
+      </table>
+      <p>That mattered because microscopes already used 488 nm blue lasers. The original GFP has two absorption peaks because its chromophore can exist in two forms, one neutral and one with a negative charge <span class="cite">(Brejc et al., 1997)</span>. S65T stays in the charged form, so it has one big peak right where the lasers are.</p>
+    </div>
+
+
+    <!-- ========== SECTION 3: CHANGE THE COLOR ========== -->
+    <h2 id="colors">Can you change the color?</h2>
+    <p>Once scientists had the gene, they could change GFP one amino acid at a time and see what happened. In the mid-1990s, Roger Tsien's lab and others did exactly that <span class="cite">(Tsien, 1998)</span>. Some swaps changed the color. Some made it brighter. Some killed the glow completely.</p>
+    <p>Here's a piece of GFP's real sequence (positions 60 to 73) in one-letter code. The three green letters are serine 65, tyrosine 66 and glycine 67, the amino acids that form the chromophore.</p>
+    <p class="sequence">LVTTF<span>SYG</span>VQCFSR</p>
+    <p>Mutation names work like this: <b>Y66H</b> means the Y (tyrosine) at position 66 becomes an H (histidine).</p>
+
+    <div class="activity">
+      <h3>Try it: pick a mutation</h3>
+      <button onclick="showMutation('Y66H')">Y66H</button>
+      <button onclick="showMutation('Y66W')">Y66W</button>
+      <button onclick="showMutation('T203Y')">T203Y</button>
+      <button onclick="showMutation('Y66L')">Y66L</button>
+      <div id="swatch"></div>
+      <p id="mutationText" class="result">This is the original green. Pick a mutation to see what happens.</p>
+
+      <details>
+        <summary>Can you make it red?</summary>
+        <p>Not with any of these. Nobody managed red by changing jellyfish GFP back then. Red came from a different animal. Researchers found a red fluorescent protein, DsRed, in coral, and Tsien's group rebuilt it into colors with names like mCherry, mOrange and mPlum <span class="cite">(Nobel Prize Outreach, 2008a)</span>.</p>
+      </details>
+    </div>
+
+
+    <!-- ========== SECTION 4: THE NOBEL PRIZE ========== -->
+    <h2 id="nobel">Who should get the Nobel Prize?</h2>
+    <p>GFP went from side note to standard lab tool in about thirty years, and a lot of people pushed it along. Here's the short version.</p>
+    <ul class="timeline">
+      <li><b>1962:</b> Shimomura describes a green protein in the jellyfish extract, alongside aequorin.</li>
+      <li><b>1970s:</b> Shimomura shows GFP contains a chromophore that absorbs UV or blue light and gives off green <span class="cite">(Nobel Prize Outreach, 2008a)</span>.</li>
+      <li><b>1988:</b> Martin Chalfie, who studies tiny transparent worms at Columbia, hears about GFP at a seminar and wonders if it could light up cells inside his worms <span class="cite">(Nobel Prize Outreach, 2008a)</span>.</li>
+      <li><b>1992:</b> Douglas Prasher, at Woods Hole in Massachusetts, finds and publishes the GFP gene <span class="cite">(Prasher et al., 1992)</span>. His grant money runs out before he can test it in other organisms <span class="cite">(Charles, 2008)</span>. He sends copies of the gene to Chalfie and to Roger Tsien.</li>
+      <li><b>1994:</b> Ghia Euskirchen, a grad student in Chalfie's lab, gets <i>E. coli</i> to glow green. Then Chalfie's team lights up six touch neurons in the worm <i>C. elegans</i> <span class="cite">(Chalfie et al., 1994)</span>. That proves GFP doesn't need anything else from the jellyfish to glow, so it can work in almost any living thing.</li>
+      <li><b>1994–95:</b> Tsien's lab shows the chromophore needs oxygen and starts making brighter versions and new colors <span class="cite">(Heim et al., 1994, 1995)</span>.</li>
+      <li><b>1996:</b> GFP's 3D structure is solved. It's shaped like a can, with the chromophore tucked safely in the middle <span class="cite">(Ormö et al., 1996)</span>.</li>
+      <li><b>2008:</b> The Nobel Prize in Chemistry is announced on October 8.</li>
+    </ul>
+
+    <p>One Nobel Prize can be shared by three people at most. That rule comes from the Nobel Foundation's statutes <span class="cite">(Nobel Prize Outreach, n.d.)</span>. Which three of these four would you pick?</p>
+    <ul>
+      <li><b>Osamu Shimomura</b> found GFP and aequorin, and figured out GFP has a chromophore.</li>
+      <li><b>Douglas Prasher</b> found the GFP gene in 1992 and gave it to other labs for free.</li>
+      <li><b>Martin Chalfie</b> was the first to get GFP glowing in other living things, bacteria and worms.</li>
+      <li><b>Roger Tsien</b> worked out how the chromophore forms and made a whole set of new colors.</li>
+    </ul>
+
+    <details>
+      <summary>Made your pick? See who actually won</summary>
+      <p>The committee gave the prize to Shimomura, Chalfie and Tsien "for the discovery and development of the green fluorescent protein, GFP" <span class="cite">(Nobel Prize Outreach, 2008b)</span>.</p>
+      <p>When it was announced, Douglas Prasher wasn't working in science anymore. He was driving a courtesy shuttle for a Toyota dealership in Huntsville, Alabama <span class="cite">(Bhattacharjee, 2011; Charles, 2008)</span>. His funding had run out in the early '90s. After he left Woods Hole, he worked at a U.S. Department of Agriculture lab and then for a NASA contractor in Huntsville.</p>
+      <p>Before he left research, though, he gave the GFP gene to Chalfie and Tsien. Tsien told NPR he was amazed Prasher was willing to hand it over <span class="cite">(Charles, 2008)</span>. Chalfie and Tsien invited Prasher and his wife to the ceremony in Stockholm and paid for the trip <span class="cite">(Bhattacharjee, 2011; NPR, 2008)</span>. He's since gone back to research <span class="cite">(Grant, n.d.)</span>.</p>
+      <p>So was it fair? I honestly go back and forth. Shimomura, Chalfie and Tsien each did something nobody else had done. But Chalfie's 1994 experiment couldn't have happened without Prasher's gene, and the three-person rule also leaves out people like Ghia Euskirchen, who ran the first <i>E. coli</i> experiment. Science usually works more like a relay, and a prize capped at three people doesn't really fit that. What would you have done?</p>
+    </details>
+
+
+    <!-- ========== SECTION 5: USES ========== -->
+    <h2 id="uses">What scientists actually do with it</h2>
+    <p>The basic trick is simple. You attach the GFP gene to the end of another gene. When the cell makes that protein, GFP gets made as part of it, like a glowing name tag. Then you can watch where the protein goes, when it shows up and what it runs into, all inside a living cell <span class="cite">(Nobel Prize Outreach, 2008b)</span>. Tag a protein that lives in the nucleus and the nucleus glows. Tag one from the cell membrane and you see the outline of the cell.</p>
+
+    <div class="activity">
+      <h3>Watch a neuron fire</h3>
+      <p>In 2001, Junichi Nakai's team fused GFP to calmodulin, a protein that grabs calcium, and to a short peptide called M13. They called it G-CaMP <span class="cite">(Nakai et al., 2001)</span>. When a neuron fires, calcium rushes in. Calmodulin grabs it and wraps around M13, and that shape change makes the GFP part glow brighter.</p>
+      <div id="neuron"></div>
+      <button onclick="fireNeuron()">Fire the neuron</button>
+    </div>
+
+    <div class="activity">
+      <h3>Give every neuron its own color</h3>
+      <p>In 2007, a Harvard team made "Brainbow" mice. Each neuron randomly mixes different amounts of a few fluorescent proteins, so neighbors end up different colors. They could tell apart as many as 90 colors <span class="cite">(Livet et al., 2007)</span>.</p>
+      <div id="brain">
+        <span class="brain-cell"></span><span class="brain-cell"></span><span class="brain-cell"></span><span class="brain-cell"></span>
+        <span class="brain-cell"></span><span class="brain-cell"></span><span class="brain-cell"></span><span class="brain-cell"></span>
+        <span class="brain-cell"></span><span class="brain-cell"></span><span class="brain-cell"></span><span class="brain-cell"></span>
+      </div>
+      <button onclick="shuffleColors()">Shuffle the colors</button>
+    </div>
+
+    <h3>The glowing fish at the pet store</h3>
+    <p>GloFish started as research. Zhiyuan Gong's lab at the National University of Singapore put fluorescent protein genes into zebrafish, with the long-term goal of making fish that would light up in polluted water <span class="cite">(National University of Singapore, 2017)</span>. In 2003, a Taiwanese company started selling glowing zebrafish that used the jellyfish GFP gene. GloFish went on sale in the U.S. around the start of 2004, and those first ones were red, using a gene from a sea anemone instead <span class="cite">("Is There Something Fishy," 2004)</span>.</p>
+    <p>GFP-based sensors have also been used to test well water for arsenic in Southeast Asia <span class="cite">(Nobel Prize Outreach, 2008a)</span>. A protein from a jellyfish in Washington ended up helping test drinking water on the other side of the planet, which still kind of amazes me.</p>
+
+
+    <!-- ========== SECTION 6: QUIZ ========== -->
+    <h2 id="quiz">Check yourself</h2>
+    <p>Click an answer to see if you got it.</p>
+
+    <div class="question">
+      <p><b>1. Why did Shimomura's sink flash?</b></p>
+      <button onclick="check(this, false)">The extract got warm in the sink</button>
+      <button onclick="check(this, false)">Light from the room bounced off the jellyfish rims</button>
+      <button onclick="check(this, true)">Seawater in the sink had calcium, which switched on aequorin</button>
+      <p class="explain">Aequorin lights up when it touches calcium, and seawater carries calcium.</p>
+    </div>
+
+    <div class="question">
+      <p><b>2. In 1994, Chalfie's lab got <i>E. coli</i> to glow with GFP. Why was that such a big deal?</b></p>
+      <button onclick="check(this, false)">Bacteria don't normally make proteins</button>
+      <button onclick="check(this, true)">It showed GFP doesn't need anything else from the jellyfish to glow</button>
+      <button onclick="check(this, false)">It proved bacteria are related to jellyfish</button>
+      <p class="explain">If bacteria can make glowing GFP on their own, GFP could work in basically any organism.</p>
+    </div>
+
+    <div class="question">
+      <p><b>3. You shine a red light (650 nm) on GFP. What do you see?</b></p>
+      <button onclick="check(this, false)">Bright green</button>
+      <button onclick="check(this, false)">A red glow</button>
+      <button onclick="check(this, true)">Nothing, because GFP doesn't absorb red light</button>
+      <p class="explain">Red light has less energy than green. GFP can't absorb it, so it can't give anything back.</p>
+    </div>
+
+    <div class="question">
+      <p><b>4. Tsien's lab swapped serine 65 for threonine (S65T). What changed?</b></p>
+      <button onclick="check(this, true)">It glows much brighter under a blue laser, but stays green</button>
+      <button onclick="check(this, false)">It turned GFP red</button>
+      <button onclick="check(this, false)">It stopped needing any light to glow</button>
+      <p class="explain">The color out barely moved. What changed is that it absorbs 488 nm blue light far better.</p>
+    </div>
+
+    <div class="question">
+      <p><b>5. Which single swap turns GFP blue?</b></p>
+      <button onclick="check(this, false)">T203Y</button>
+      <button onclick="check(this, true)">Y66H</button>
+      <button onclick="check(this, false)">Y66L</button>
+      <p class="explain">Y66H. Histidine's smaller ring shifts the light toward blue.</p>
+    </div>
+
+    <div class="question">
+      <p><b>6. Why does G-CaMP get brighter when a neuron fires?</b></p>
+      <button onclick="check(this, false)">The neuron instantly makes more GFP</button>
+      <button onclick="check(this, true)">Calcium rushes in and changes G-CaMP's shape</button>
+      <button onclick="check(this, false)">The neuron heats up</button>
+      <p class="explain">Calmodulin grabs the incoming calcium and wraps around M13. That shape change makes the GFP part brighter.</p>
+    </div>
+
+    <div class="question">
+      <p><b>7. What's the most people who can share one Nobel Prize in Chemistry?</b></p>
+      <button onclick="check(this, false)">Two</button>
+      <button onclick="check(this, true)">Three</button>
+      <button onclick="check(this, false)">There's no limit</button>
+      <p class="explain">Three. With four people who all had a real claim to GFP, somebody was going to be left out.</p>
+    </div>
+
+
+    <!-- ========== SOURCES ========== -->
+    <h2>Sources</h2>
+    <ol class="sources">
+      <li>Bhattacharjee, Y. (2011). How bad luck &amp; bad networking cost Douglas Prasher a Nobel Prize. <i>Discover</i>. <a href="https://www.discovermagazine.com/mind/how-bad-luck-and-bad-networking-cost-douglas-prasher-a-nobel-prize">https://www.discovermagazine.com/mind/how-bad-luck-and-bad-networking-cost-douglas-prasher-a-nobel-prize</a></li>
+      <li>Brejc, K., Sixma, T. K., Kitts, P. A., Kain, S. R., Tsien, R. Y., Ormö, M., &amp; Remington, S. J. (1997). Structural basis for dual excitation and photoisomerization of the <i>Aequorea victoria</i> green fluorescent protein. <i>Proceedings of the National Academy of Sciences, 94</i>(6), 2306–2311. <a href="https://doi.org/10.1073/pnas.94.6.2306">https://doi.org/10.1073/pnas.94.6.2306</a></li>
+      <li>Chalfie, M., Tu, Y., Euskirchen, G., Ward, W. W., &amp; Prasher, D. C. (1994). Green fluorescent protein as a marker for gene expression. <i>Science, 263</i>(5148), 802–805. <a href="https://doi.org/10.1126/science.8303295">https://doi.org/10.1126/science.8303295</a></li>
+      <li>Charles, D. (2008, October 9). Glowing gene's discoverer left out of Nobel Prize. <i>NPR</i>. <a href="https://www.npr.org/2008/10/09/95545761/glowing-genes-discoverer-left-out-of-nobel-prize">https://www.npr.org/2008/10/09/95545761/glowing-genes-discoverer-left-out-of-nobel-prize</a></li>
+      <li>Grant, B. (n.d.). What ever happened to Douglas Prasher? <i>The Scientist</i>. <a href="https://www.the-scientist.com/what-ever-happened-to-douglas-prasher-39722">https://www.the-scientist.com/what-ever-happened-to-douglas-prasher-39722</a></li>
+      <li>Heim, R., Cubitt, A. B., &amp; Tsien, R. Y. (1995). Improved green fluorescence. <i>Nature, 373</i>(6516), 663–664. <a href="https://doi.org/10.1038/373663b0">https://doi.org/10.1038/373663b0</a></li>
+      <li>Heim, R., Prasher, D. C., &amp; Tsien, R. Y. (1994). Wavelength mutations and posttranslational autoxidation of green fluorescent protein. <i>Proceedings of the National Academy of Sciences, 91</i>(26), 12501–12504. <a href="https://doi.org/10.1073/pnas.91.26.12501">https://doi.org/10.1073/pnas.91.26.12501</a></li>
+      <li>Is there something fishy about GM pets? (2004). <i>Lab Animal, 33</i>(1), 7. <a href="https://www.nature.com/articles/laban0104-7">https://www.nature.com/articles/laban0104-7</a></li>
+      <li>Livet, J., Weissman, T. A., Kang, H., Draft, R. W., Lu, J., Bennis, R. A., Sanes, J. R., &amp; Lichtman, J. W. (2007). Transgenic strategies for combinatorial expression of fluorescent proteins in the nervous system. <i>Nature, 450</i>(7166), 56–62. <a href="https://doi.org/10.1038/nature06293">https://doi.org/10.1038/nature06293</a></li>
+      <li>Marine Biological Laboratory. (n.d.). <i>Akemi Shimomura, scientist and Falmouth resident, dies at 86</i>. <a href="https://www.mbl.edu/news/obituaries/akemi-shimomura">https://www.mbl.edu/news/obituaries/akemi-shimomura</a></li>
+      <li>Nakai, J., Ohkura, M., &amp; Imoto, K. (2001). A high signal-to-noise Ca<sup>2+</sup> probe composed of a single green fluorescent protein. <i>Nature Biotechnology, 19</i>(2), 137–141. <a href="https://doi.org/10.1038/84397">https://doi.org/10.1038/84397</a></li>
+      <li>National University of Singapore. (2017, September 22). <i>NUS' glowing fish goes places</i>. NUS News. <a href="https://news.nus.edu.sg/nus-glowing-fish-goes-places/">https://news.nus.edu.sg/nus-glowing-fish-goes-places/</a></li>
+      <li>Nobel Prize Outreach. (2008a). <i>Popular information: The Nobel Prize in Chemistry 2008</i>. NobelPrize.org. <a href="https://www.nobelprize.org/prizes/chemistry/2008/popular-information/">https://www.nobelprize.org/prizes/chemistry/2008/popular-information/</a></li>
+      <li>Nobel Prize Outreach. (2008b). <i>Press release: The Nobel Prize in Chemistry 2008</i>. NobelPrize.org. <a href="https://www.nobelprize.org/prizes/chemistry/2008/press-release/">https://www.nobelprize.org/prizes/chemistry/2008/press-release/</a></li>
+      <li>Nobel Prize Outreach. (n.d.). <i>Statutes of the Nobel Foundation</i>. NobelPrize.org. <a href="https://www.nobelprize.org/organization/statutes-of-the-nobel-foundation/">https://www.nobelprize.org/organization/statutes-of-the-nobel-foundation/</a></li>
+      <li>NPR. (2008, December 5). <i>Gene discoverer invited to Nobel ceremony</i>. <a href="https://www.npr.org/2008/12/05/97843626/gene-discoverer-invited-to-nobel-ceremony">https://www.npr.org/2008/12/05/97843626/gene-discoverer-invited-to-nobel-ceremony</a></li>
+      <li>Ormö, M., Cubitt, A. B., Kallio, K., Gross, L. A., Tsien, R. Y., &amp; Remington, S. J. (1996). Crystal structure of the <i>Aequorea victoria</i> green fluorescent protein. <i>Science, 273</i>(5280), 1392–1395. <a href="https://doi.org/10.1126/science.273.5280.1392">https://doi.org/10.1126/science.273.5280.1392</a></li>
+      <li>Patterson, G. H., Knobel, S. M., Sharif, W. D., Kain, S. R., &amp; Piston, D. W. (1997). Use of the green fluorescent protein and its mutants in quantitative fluorescence microscopy. <i>Biophysical Journal, 73</i>(5), 2782–2790. <a href="https://doi.org/10.1016/S0006-3495(97)78307-3">https://doi.org/10.1016/S0006-3495(97)78307-3</a></li>
+      <li>Prasher, D. C., Eckenrode, V. K., Ward, W. W., Prendergast, F. G., &amp; Cormier, M. J. (1992). Primary structure of the <i>Aequorea victoria</i> green-fluorescent protein. <i>Gene, 111</i>(2), 229–233. <a href="https://doi.org/10.1016/0378-1119(92)90691-H">https://doi.org/10.1016/0378-1119(92)90691-H</a></li>
+      <li>Remington, S. J. (2011). Green fluorescent protein: A perspective. <i>Protein Science, 20</i>(9), 1509–1519. <a href="https://doi.org/10.1002/pro.684">https://doi.org/10.1002/pro.684</a></li>
+      <li>Rosenow, M. A., Huffman, H. A., Phail, M. E., &amp; Wachter, R. M. (2004). The crystal structure of the Y66L variant of green fluorescent protein supports a cyclization-oxidation-dehydration mechanism for chromophore maturation. <i>Biochemistry, 43</i>(15), 4464–4472. <a href="https://doi.org/10.1021/bi0361315">https://doi.org/10.1021/bi0361315</a></li>
+      <li>Tsien, R. Y. (1998). The green fluorescent protein. <i>Annual Review of Biochemistry, 67</i>, 509–544. <a href="https://doi.org/10.1146/annurev.biochem.67.1.509">https://doi.org/10.1146/annurev.biochem.67.1.509</a></li>
+    </ol>
+
+  </main>
+
+
+  <footer>
+    <div class="container">
+      <p>Made for high school biology students as a final project for BIO 132: Our Protein-Rich World at Duke University, fall 2026.</p>
+      <p><a href="#top">Back to the top</a></p>
+    </div>
+  </footer>
+
+
+  <script>
+    // Turns the UV light on and off in the top section
+    function toggleUV() {
+      let header = document.getElementById("top");
+      let button = document.getElementById("uvButton");
+      header.classList.toggle("uv-on");
+
+      if (header.classList.contains("uv-on")) {
+        button.textContent = "Turn off the UV light";
+      } else {
+        button.textContent = "Turn on the UV light";
+      }
+    }
+
+    // Sink activity: blue flash with aequorin only, green flash with GFP added
+    function sinkFlash(choice) {
+      let box = document.getElementById("sinkBox");
+      let text = document.getElementById("sinkText");
+
+      if (choice == "aequorin") {
+        box.style.backgroundColor = "#4a8dff";
+        box.style.boxShadow = "0 0 30px #4a8dff";
+        text.innerHTML = "<b>Blue flash.</b> Calcium from the seawater switches on aequorin, and it gives off blue light. This is what Shimomura saw in the sink.";
+      } else {
+        box.style.backgroundColor = "#45ec82";
+        box.style.boxShadow = "0 0 30px #45ec82";
+        text.innerHTML = "<b>Green flash.</b> Aequorin passes its energy to GFP right next to it, and GFP gives it off as green light (around 509 nm). This is what a living crystal jelly does.";
+      }
+    }
+
+    // Light lab: how brightly the tube glows under each lamp
+    let lamps = {
+      uv:    { glow: 0.9,  text: "<b>Bright green.</b> 395 nm is the original protein's biggest absorption peak." },
+      blue:  { glow: 0.35, text: "<b>Medium green.</b> 475 nm hits a smaller second peak, so it glows, just not as much." },
+      green: { glow: 0,    text: "<b>Nothing.</b> Green light is past GFP's absorption peaks. It can't give off green if it barely absorbs green." },
+      red:   { glow: 0,    text: "<b>Nothing.</b> Red light doesn't carry enough energy for the chromophore to absorb." }
+    };
+
+    function shineLamp(name) {
+      let lamp = lamps[name];
+      let tube = document.getElementById("tube");
+      tube.style.backgroundColor = "rgba(69, 236, 130, " + lamp.glow + ")";
+      tube.style.boxShadow = "0 0 " + (lamp.glow * 40) + "px #45ec82";
+      document.getElementById("lampText").innerHTML = lamp.text + " Whenever it does glow, the color out is the same green. Only the brightness changes.";
+    }
+
+    // Color lab: what each mutation does
+    let mutations = {
+      Y66H:  { color: "#6470ff", text: "<b>Blue, about 448 nm.</b> Histidine's ring is smaller than tyrosine's, so the electrons in the chromophore can't spread out as far. That means higher-energy light, which is bluer (Heim et al., 1994)." },
+      Y66W:  { color: "#25c7ee", text: "<b>Cyan, about 485 nm.</b> Tryptophan has a double ring, which lands the color between blue and green (Tsien, 1998)." },
+      T203Y: { color: "#dcf04a", text: "<b>Yellow, about 529 nm.</b> This swap doesn't touch the chromophore. It puts a tyrosine ring right next to it, stacked flat like two plates, and that pushes the light toward yellow (Remington, 2011; Tsien, 1998)." },
+      Y66L:  { color: "#173f4b", text: "<b>No glow.</b> Leucine has no ring, so the chromophore never forms properly and the protein stays colorless (Rosenow et al., 2004)." }
+    };
+
+    function showMutation(name) {
+      let m = mutations[name];
+      let swatch = document.getElementById("swatch");
+      swatch.style.backgroundColor = m.color;
+      swatch.style.boxShadow = "0 0 30px " + m.color;
+      if (name == "Y66L") {
+        swatch.style.boxShadow = "none";
+      }
+      document.getElementById("mutationText").innerHTML = name + ": " + m.text;
+    }
+
+    // Neuron: glows for a moment, then goes back to normal
+    function fireNeuron() {
+      let neuron = document.getElementById("neuron");
+      neuron.classList.add("firing");
+      setTimeout(function () {
+        neuron.classList.remove("firing");
+      }, 600);
+    }
+
+    // Brainbow: gives each circle a random color
+    function shuffleColors() {
+      let colors = ["#ff5a70", "#45ec82", "#25c7ee", "#dcf04a", "#ff9f40", "#b06cff", "#ff7ad9", "#7dffd2"];
+      let cells = document.querySelectorAll(".brain-cell");
+      for (let i = 0; i < cells.length; i++) {
+        let pick = Math.floor(Math.random() * colors.length);
+        cells[i].style.backgroundColor = colors[pick];
+      }
+    }
+
+    // Quiz: colors the answer green or red and shows the explanation
+    function check(button, isRight) {
+      if (isRight) {
+        button.classList.add("right");
+      } else {
+        button.classList.add("wrong");
+      }
+      button.parentElement.querySelector(".explain").style.display = "block";
+    }
+
+    shuffleColors();
+  </script>
+
+</body>
+</html>
